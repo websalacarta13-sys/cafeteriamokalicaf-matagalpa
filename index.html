@@ -1,0 +1,1558 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mokali Café Matagalpa — El Mejor Café de Nicaragua</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=Great+Vibes&family=Montserrat:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --marron-oscuro: #2C1810;
+            --marron: #4A2C2A;
+            --marron-medio: #6B4226;
+            --marron-claro: #8B6914;
+            --marron-suave: #A67B5B;
+            --azul-oscuro: #0A1628;
+            --azul: #1B3A4B;
+            --azul-medio: #2E5266;
+            --azul-claro: #3D7A8C;
+            --azul-suave: #5C9EAD;
+            --mix-marron-azul: #3D2B1F;
+            --mix-azul-marron: #1F2B3D;
+            --crema: #F5EDE0;
+            --marfil: #EDE4D3;
+            --blanco: #FFFFFF;
+            --dorado: #C9A96E;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--crema);
+            color: var(--marron-oscuro);
+            overflow-x: hidden;
+            line-height: 1.7;
+            font-weight: 300;
+        }
+
+        /* Patrón de granos de café sutil */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Cpath d='M50 20c-8 0-15 6-15 12 0 4 3 7 6 10-4 3-6 7-6 11 0 8 7 15 15 15s15-7 15-15c0-4-2-8-6-11 3-3 6-6 6-10 0-6-7-12-15-12zm0 3c6 0 12 5 12 9 0 3-2 5-4 7-1 1-2 2-2 2s1 1 2 2c2 2 4 5 4 7 0 5-6 12-12 12s-12-7-12-12c0-2 2-5 4-7 1-1 2-2 2-2s-1-1-2-2c-2-2-4-5-4-7 0-4 6-9 12-9z' fill='%234A2C2A' fill-opacity='0.02'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        /* ===== NAVBAR ===== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: linear-gradient(135deg, var(--marron-oscuro) 0%, var(--mix-marron-azul) 50%, var(--azul-oscuro) 100%);
+            backdrop-filter: blur(20px);
+            z-index: 1000;
+            box-shadow: 0 4px 40px rgba(10,22,40,0.4);
+            padding: 0 6%;
+            height: 85px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-family: 'Great Vibes', cursive;
+            font-size: 2.6rem;
+            font-weight: 400;
+            color: var(--dorado);
+            text-decoration: none;
+            letter-spacing: 2px;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.3);
+        }
+
+        .logo i {
+            font-size: 2rem;
+            color: var(--dorado);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 45px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: rgba(245,237,224,0.85);
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 500;
+            font-size: 1.1rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            transition: all 0.4s;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--dorado);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 1.5px;
+            background: linear-gradient(90deg, var(--dorado), var(--azul-suave));
+            transition: width 0.4s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-cta {
+            background: linear-gradient(135deg, var(--marron-claro) 0%, var(--azul-claro) 100%);
+            color: var(--blanco) !important;
+            padding: 14px 32px;
+            border-radius: 50px;
+            font-weight: 600 !important;
+            letter-spacing: 2px;
+            box-shadow: 0 6px 25px rgba(201,169,110,0.3);
+            border: 1px solid rgba(201,169,110,0.3);
+        }
+
+        .nav-cta:hover {
+            background: linear-gradient(135deg, var(--azul-claro) 0%, var(--marron-claro) 100%);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 35px rgba(201,169,110,0.4);
+        }
+
+        .nav-cta::after {
+            display: none !important;
+        }
+
+        .hamburger {
+            display: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: var(--dorado);
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            margin-top: 85px;
+            height: 92vh;
+            min-height: 700px;
+            background: linear-gradient(160deg, rgba(44,24,16,0.93) 0%, rgba(61,43,31,0.9) 35%, rgba(31,43,61,0.92) 70%, rgba(10,22,40,0.95) 100%), 
+                        url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=1920');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 300%;
+            height: 300%;
+            background: radial-gradient(circle, rgba(201,169,110,0.06) 1px, transparent 1px);
+            background-size: 60px 60px;
+            animation: float 30s linear infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(-60px, -60px); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 1000px;
+            padding: 0 30px;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(201,169,110,0.15);
+            backdrop-filter: blur(15px);
+            padding: 12px 35px;
+            border-radius: 50px;
+            color: var(--dorado);
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 500;
+            font-size: 1rem;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            margin-bottom: 40px;
+            border: 1px solid rgba(201,169,110,0.25);
+        }
+
+        .hero h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 5.5rem;
+            font-weight: 300;
+            font-style: italic;
+            color: var(--blanco);
+            line-height: 1.05;
+            margin-bottom: 30px;
+            text-shadow: 4px 4px 30px rgba(0,0,0,0.4);
+            letter-spacing: -1px;
+        }
+
+        .hero h1 span {
+            color: var(--dorado);
+            font-weight: 600;
+            font-style: normal;
+        }
+
+        .hero p {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 200;
+            color: rgba(245,237,224,0.9);
+            margin-bottom: 55px;
+            max-width: 650px;
+            margin-left: auto;
+            margin-right: auto;
+            letter-spacing: 1px;
+            line-height: 1.9;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 25px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--marron-claro) 0%, var(--azul-claro) 100%);
+            color: var(--blanco);
+            padding: 18px 50px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 600;
+            font-size: 1.1rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            transition: all 0.5s;
+            box-shadow: 0 10px 40px rgba(10,22,40,0.3);
+            border: 1px solid rgba(201,169,110,0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 50px rgba(10,22,40,0.4);
+            background: linear-gradient(135deg, var(--azul-claro) 0%, var(--marron-claro) 100%);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--dorado);
+            padding: 18px 50px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 600;
+            font-size: 1.1rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            border: 1.5px solid rgba(201,169,110,0.5);
+            transition: all 0.5s;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(201,169,110,0.1);
+            border-color: var(--dorado);
+            color: var(--blanco);
+        }
+
+        /* ===== PROMO BANNER ===== */
+        .promo-banner {
+            background: linear-gradient(90deg, var(--marron-oscuro) 0%, var(--mix-marron-azul) 25%, var(--azul) 50%, var(--mix-marron-azul) 75%, var(--marron-oscuro) 100%);
+            background-size: 300% 100%;
+            animation: gradientShift 10s ease infinite;
+            padding: 20px;
+            text-align: center;
+            color: var(--dorado);
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 500;
+            font-size: 1.15rem;
+            letter-spacing: 3px;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 1px solid rgba(201,169,110,0.15);
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .promo-banner::before {
+            content: '☕';
+            position: absolute;
+            left: -40px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 4rem;
+            opacity: 0.08;
+            animation: slideCoffee 15s linear infinite;
+        }
+
+        @keyframes slideCoffee {
+            0% { left: -40px; }
+            100% { left: 110%; }
+        }
+
+        /* ===== SECTIONS ===== */
+        section {
+            padding: 110px 6%;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .section-header h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3.8rem;
+            font-weight: 300;
+            font-style: italic;
+            color: var(--marron-oscuro);
+            margin-bottom: 20px;
+            letter-spacing: -0.5px;
+            line-height: 1.2;
+        }
+
+        .section-header p {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.15rem;
+            font-weight: 200;
+            color: var(--marron-medio);
+            max-width: 650px;
+            margin: 0 auto;
+            letter-spacing: 0.5px;
+            line-height: 1.8;
+        }
+
+        /* ===== CARDS ===== */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+            gap: 40px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: var(--blanco);
+            border-radius: 35px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(44,24,16,0.06);
+            transition: all 0.6s;
+            position: relative;
+            border: 1px solid rgba(201,169,110,0.1);
+        }
+
+        .card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 35px 80px rgba(27,58,75,0.12);
+        }
+
+        .card-img {
+            height: 300px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .card-img::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 60%;
+            background: linear-gradient(to top, rgba(44,24,16,0.6), transparent);
+        }
+
+        .card-badge {
+            position: absolute;
+            top: 30px;
+            left: 30px;
+            background: linear-gradient(135deg, var(--marron-claro) 0%, var(--azul-claro) 100%);
+            color: var(--blanco);
+            padding: 10px 24px;
+            border-radius: 30px;
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 600;
+            font-size: 0.85rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            z-index: 2;
+            box-shadow: 0 6px 20px rgba(10,22,40,0.25);
+        }
+
+        .card-content {
+            padding: 40px;
+        }
+
+        .card-content h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.9rem;
+            font-weight: 600;
+            font-style: italic;
+            color: var(--marron-oscuro);
+            margin-bottom: 15px;
+            letter-spacing: 0.5px;
+        }
+
+        .card-content p {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--marron-medio);
+            font-weight: 300;
+            line-height: 1.8;
+            margin-bottom: 30px;
+            font-size: 1.05rem;
+        }
+
+        .card-link {
+            color: var(--azul);
+            text-decoration: none;
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 600;
+            font-size: 1rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            transition: all 0.4s;
+        }
+
+        .card-link:hover {
+            gap: 20px;
+            color: var(--marron-claro);
+        }
+
+        /* ===== MENU ===== */
+        .menu-section {
+            background: linear-gradient(180deg, var(--crema) 0%, var(--marfil) 100%);
+        }
+
+        .menu-categories {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin-bottom: 70px;
+            flex-wrap: wrap;
+        }
+
+        .menu-tab {
+            padding: 16px 40px;
+            border-radius: 50px;
+            border: 1.5px solid var(--marron-suave);
+            background: transparent;
+            color: var(--marron-medio);
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 600;
+            font-size: 1.05rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.5s;
+        }
+
+        .menu-tab.active, .menu-tab:hover {
+            background: linear-gradient(135deg, var(--marron-claro) 0%, var(--azul-claro) 100%);
+            color: var(--blanco);
+            border-color: transparent;
+            box-shadow: 0 10px 35px rgba(27,58,75,0.2);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 35px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .menu-item {
+            background: var(--blanco);
+            border-radius: 30px;
+            padding: 35px;
+            display: flex;
+            gap: 30px;
+            align-items: center;
+            box-shadow: 0 10px 40px rgba(44,24,16,0.05);
+            transition: all 0.5s;
+            border: 1.5px solid transparent;
+        }
+
+        .menu-item:hover {
+            border-color: var(--dorado);
+            transform: scale(1.03);
+            box-shadow: 0 20px 50px rgba(27,58,75,0.1);
+        }
+
+        .menu-item-img {
+            width: 120px;
+            height: 120px;
+            border-radius: 25px;
+            background-size: cover;
+            background-position: center;
+            flex-shrink: 0;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .menu-item-info h4 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.4rem;
+            font-weight: 600;
+            font-style: italic;
+            color: var(--marron-oscuro);
+            margin-bottom: 8px;
+            letter-spacing: 0.5px;
+        }
+
+        .menu-item-info p {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.95rem;
+            color: var(--marron-suave);
+            font-weight: 300;
+            margin-bottom: 12px;
+        }
+
+        .menu-item-price {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--azul);
+            font-style: italic;
+            letter-spacing: 1px;
+        }
+
+        /* ===== REVIEWS ===== */
+        .reviews-section {
+            background: linear-gradient(160deg, var(--azul-oscuro) 0%, var(--mix-azul-marron) 50%, var(--marron-oscuro) 100%);
+            color: var(--blanco);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .reviews-section::before {
+            content: '';
+            position: absolute;
+            top: -40%;
+            right: -20%;
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, var(--marron-claro) 0%, transparent 70%);
+            opacity: 0.08;
+        }
+
+        .reviews-section::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -15%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, var(--azul-claro) 0%, transparent 70%);
+            opacity: 0.06;
+        }
+
+        .reviews-section .section-header h2 {
+            color: var(--blanco);
+        }
+
+        .reviews-section .section-header p {
+            color: rgba(245,237,224,0.7);
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .review-card {
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(25px);
+            border-radius: 35px;
+            padding: 50px;
+            border: 1px solid rgba(201,169,110,0.15);
+            transition: all 0.5s;
+        }
+
+        .review-card:hover {
+            background: rgba(255,255,255,0.08);
+            transform: translateY(-10px);
+            border-color: rgba(201,169,110,0.3);
+        }
+
+        .review-stars {
+            color: var(--dorado);
+            font-size: 1.1rem;
+            margin-bottom: 25px;
+            letter-spacing: 4px;
+        }
+
+        .review-text {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.25rem;
+            font-weight: 400;
+            font-style: italic;
+            line-height: 2;
+            margin-bottom: 35px;
+            color: rgba(255,255,255,0.95);
+            letter-spacing: 0.3px;
+        }
+
+        .reviewer {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .reviewer-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--marron-claro) 0%, var(--azul-claro) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--blanco);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+        }
+
+        .reviewer-info h5 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 500;
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+            letter-spacing: 1px;
+        }
+
+        .reviewer-info span {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.9rem;
+            opacity: 0.5;
+            font-weight: 200;
+            letter-spacing: 1px;
+        }
+
+        /* ===== LOCATION ===== */
+        .location-section {
+            background: var(--blanco);
+        }
+
+        .location-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 70px;
+            max-width: 1200px;
+            margin: 0 auto;
+            align-items: center;
+        }
+
+        .location-info h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3rem;
+            font-weight: 300;
+            font-style: italic;
+            color: var(--marron-oscuro);
+            margin-bottom: 45px;
+            letter-spacing: -0.5px;
+        }
+
+        .location-detail {
+            display: flex;
+            align-items: flex-start;
+            gap: 25px;
+            margin-bottom: 35px;
+            padding: 25px;
+            border-radius: 25px;
+            transition: all 0.4s;
+        }
+
+        .location-detail:hover {
+            background: var(--crema);
+        }
+
+        .location-detail i {
+            font-size: 1.4rem;
+            width: 55px;
+            height: 55px;
+            background: linear-gradient(135deg, var(--marron-claro) 0%, var(--azul-claro) 100%);
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--blanco);
+            flex-shrink: 0;
+            box-shadow: 0 6px 20px rgba(27,58,75,0.2);
+        }
+
+        .location-detail div h4 {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--marron-oscuro);
+            font-size: 1.2rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .location-detail div p {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--marron-medio);
+            font-weight: 300;
+            line-height: 1.7;
+            font-size: 1.05rem;
+        }
+
+        .map-container {
+            border-radius: 35px;
+            overflow: hidden;
+            box-shadow: 0 30px 80px rgba(44,24,16,0.12);
+            height: 520px;
+            border: 2px solid rgba(201,169,110,0.2);
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* ===== APP SECTION ===== */
+        .app-section {
+            background: linear-gradient(160deg, var(--marron-oscuro) 0%, var(--mix-marron-azul) 40%, var(--azul-oscuro) 100%);
+            color: var(--blanco);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .app-section::before {
+            content: '☕';
+            position: absolute;
+            font-size: 30rem;
+            opacity: 0.04;
+            top: -100px;
+            right: -100px;
+            font-family: serif;
+        }
+
+        .app-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 90px;
+            max-width: 1200px;
+            margin: 0 auto;
+            align-items: center;
+        }
+
+        .app-content h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 4rem;
+            font-weight: 300;
+            font-style: italic;
+            margin-bottom: 30px;
+            line-height: 1.1;
+            letter-spacing: -1px;
+        }
+
+        .app-content p {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 200;
+            opacity: 0.9;
+            margin-bottom: 50px;
+            line-height: 2;
+            letter-spacing: 0.5px;
+        }
+
+        .app-features {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            margin-bottom: 55px;
+        }
+
+        .app-feature {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+        }
+
+        .app-feature i {
+            font-size: 1.3rem;
+            width: 55px;
+            height: 55px;
+            background: rgba(201,169,110,0.15);
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(201,169,110,0.2);
+        }
+
+        .app-feature span {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 300;
+            font-size: 1.1rem;
+            letter-spacing: 0.5px;
+        }
+
+        .app-buttons {
+            display: flex;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .app-btn {
+            background: linear-gradient(135deg, var(--marron-claro) 0%, var(--azul-claro) 100%);
+            color: var(--blanco);
+            padding: 18px 38px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            transition: all 0.5s;
+            box-shadow: 0 8px 30px rgba(10,22,40,0.3);
+            letter-spacing: 1px;
+            font-size: 1.05rem;
+        }
+
+        .app-btn:hover {
+            transform: scale(1.08);
+            box-shadow: 0 15px 40px rgba(10,22,40,0.4);
+            background: linear-gradient(135deg, var(--azul-claro) 0%, var(--marron-claro) 100%);
+        }
+
+        .app-visual {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .phone-mockup {
+            width: 320px;
+            height: 640px;
+            background: var(--blanco);
+            border-radius: 50px;
+            padding: 20px;
+            box-shadow: 0 50px 100px rgba(0,0,0,0.4);
+            position: relative;
+            border: 4px solid rgba(201,169,110,0.3);
+        }
+
+        .phone-screen {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, var(--crema) 0%, var(--blanco) 100%);
+            border-radius: 40px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 50px;
+            text-align: center;
+            border: 1px solid rgba(201,169,110,0.15);
+        }
+
+        .phone-screen i {
+            font-size: 5.5rem;
+            background: linear-gradient(135deg, var(--marron-claro) 0%, var(--azul-claro) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 30px;
+        }
+
+        .phone-screen h4 {
+            font-family: 'Cormorant Garamond', serif;
+            color: var(--marron-oscuro);
+            font-size: 1.8rem;
+            font-weight: 600;
+            font-style: italic;
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+        }
+
+        .phone-screen p {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--marron-suave);
+            font-size: 1.05rem;
+            font-weight: 300;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: linear-gradient(180deg, var(--marron-oscuro) 0%, var(--azul-oscuro) 100%);
+            color: var(--blanco);
+            padding: 90px 6% 50px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 60px;
+            max-width: 1200px;
+            margin: 0 auto 70px;
+        }
+
+        .footer-col h4 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            font-style: italic;
+            margin-bottom: 30px;
+            color: var(--dorado);
+            letter-spacing: 1px;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 16px;
+        }
+
+        .footer-col ul li a {
+            font-family: 'Montserrat', sans-serif;
+            color: rgba(245,237,224,0.6);
+            text-decoration: none;
+            font-weight: 300;
+            transition: all 0.4s;
+            font-size: 1.05rem;
+            letter-spacing: 0.5px;
+        }
+
+        .footer-col ul li a:hover {
+            color: var(--dorado);
+            padding-left: 10px;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .footer-social a {
+            width: 55px;
+            height: 55px;
+            background: linear-gradient(135deg, var(--marron-claro) 0%, var(--azul-claro) 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--blanco);
+            text-decoration: none;
+            transition: all 0.5s;
+            font-size: 1.3rem;
+            box-shadow: 0 6px 20px rgba(10,22,40,0.3);
+        }
+
+        .footer-social a:hover {
+            transform: translateY(-6px) rotate(8deg);
+            box-shadow: 0 15px 35px rgba(10,22,40,0.4);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 50px;
+            border-top: 1px solid rgba(201,169,110,0.1);
+            color: rgba(245,237,224,0.35);
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 300;
+            font-size: 1.05rem;
+            letter-spacing: 2px;
+        }
+
+        /* ===== SCROLL ANIMATIONS ===== */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 1s ease, transform 1s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ===== MOBILE MENU ===== */
+        .mobile-menu {
+            position: fixed;
+            top: 85px;
+            left: 0;
+            width: 100%;
+            background: linear-gradient(180deg, var(--marron-oscuro) 0%, var(--azul-oscuro) 100%);
+            padding: 50px;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.3);
+            transform: translateY(-150%);
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 999;
+        }
+
+        .mobile-menu.active {
+            transform: translateY(0);
+        }
+
+        .mobile-menu ul {
+            list-style: none;
+        }
+
+        .mobile-menu ul li {
+            margin-bottom: 30px;
+            border-bottom: 1px solid rgba(201,169,110,0.15);
+            padding-bottom: 20px;
+        }
+
+        .mobile-menu ul li:last-child {
+            border-bottom: none;
+        }
+
+        .mobile-menu ul li a {
+            text-decoration: none;
+            color: var(--blanco);
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 600;
+            font-size: 1.6rem;
+            font-style: italic;
+            letter-spacing: 2px;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 968px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hamburger {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 3.5rem;
+            }
+
+            .location-container,
+            .app-container {
+                grid-template-columns: 1fr;
+            }
+
+            .app-visual {
+                order: -1;
+            }
+
+            .map-container {
+                height: 400px;
+            }
+
+            .section-header h2 {
+                font-size: 2.8rem;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .hero h1 {
+                font-size: 2.6rem;
+            }
+
+            .hero p {
+                font-size: 1.05rem;
+            }
+
+            .section-header h2 {
+                font-size: 2.2rem;
+            }
+
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .phone-mockup {
+                width: 280px;
+                height: 560px;
+            }
+
+            .btn-primary, .btn-secondary {
+                padding: 16px 35px;
+                font-size: 1rem;
+            }
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 12px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--crema);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, var(--marron-claro) 0%, var(--azul-claro) 100%);
+            border-radius: 6px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(180deg, var(--azul-claro) 0%, var(--marron-claro) 100%);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <a href="#" class="logo">
+            <i class="fas fa-mug-hot"></i>
+            Mokali Café
+        </a>
+        <ul class="nav-links">
+            <li><a href="#inicio">Inicio</a></li>
+            <li><a href="#menu">Menú</a></li>
+            <li><a href="#opiniones">Opiniones</a></li>
+            <li><a href="#ubicacion">Ubicación</a></li>
+            <li><a href="#app" class="nav-cta">Descarga la App</a></li>
+        </ul>
+        <div class="hamburger" onclick="toggleMenu()">
+            <i class="fas fa-bars"></i>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <ul>
+            <li><a href="#inicio" onclick="toggleMenu()">Inicio</a></li>
+            <li><a href="#menu" onclick="toggleMenu()">Menú</a></li>
+            <li><a href="#opiniones" onclick="toggleMenu()">Opiniones</a></li>
+            <li><a href="#ubicacion" onclick="toggleMenu()">Ubicación</a></li>
+            <li><a href="#app" onclick="toggleMenu()">Descarga la App</a></li>
+        </ul>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero" id="inicio">
+        <div class="hero-content">
+            <div class="hero-badge">Café 100% Nicaragüense</div>
+            <h1>El Sabor de <span>Matagalpa</span> en cada taza</h1>
+            <p>Disfruta del mejor café de la región en un ambiente acogedor. Frappés irresistibles, desayunos deliciosos y el mejor servicio de la ciudad.</p>
+            <div class="hero-buttons">
+                <a href="#menu" class="btn-primary">Ver Menú</a>
+                <a href="#ubicacion" class="btn-secondary">Cómo llegar</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Promo Banner -->
+    <div class="promo-banner">
+        Promoción especial: 2x1 en Frappés todos los viernes | Abierto de Lunes a Domingo 7:00 AM — 9:00 PM
+    </div>
+
+    <!-- Destacados Section -->
+    <section>
+        <div class="section-header fade-in">
+            <h2>Lo que se cocina en Mokali</h2>
+            <p>Descubre nuestras especialidades más populares, preparadas con ingredientes frescos y el amor que solo Matagalpa puede ofrecer.</p>
+        </div>
+        <div class="cards-grid">
+            <div class="card fade-in">
+                <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1572442388796-11668a67e53d?w=800');">
+                    <span class="card-badge">Más Vendido</span>
+                </div>
+                <div class="card-content">
+                    <h3>Frappés de Café</h3>
+                    <p>Deliciosos frappés preparados con café 100% arábica de Matagalpa. Disponibles en varios sabores: mocha, vainilla, caramelo y más.</p>
+                    <a href="#" class="card-link">Ver más <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+            <div class="card fade-in">
+                <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1525351484163-7529414344d8?w=800');">
+                    <span class="card-badge">Nuevo</span>
+                </div>
+                <div class="card-content">
+                    <h3>Desayunos Especiales</h3>
+                    <p>Bacon & eggs, tostadas francesas, quesadillas y sándwiches de pollo. El desayuno perfecto para empezar tu día con energía.</p>
+                    <a href="#" class="card-link">Ver más <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+            <div class="card fade-in">
+                <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=800');">
+                    <span class="card-badge">Favorito</span>
+                </div>
+                <div class="card-content">
+                    <h3>Tacos & Fingers</h3>
+                    <p>Tacos auténticos y crispy chicken fingers que conquistan a grandes y pequeños. Acompañados de nuestras salsas especiales.</p>
+                    <a href="#" class="card-link">Ver más <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section class="menu-section" id="menu">
+        <div class="section-header fade-in">
+            <h2>Nuestro Menú</h2>
+            <p>Delicias preparadas con pasión y los mejores ingredientes locales de Matagalpa.</p>
+        </div>
+        <div class="menu-categories fade-in">
+            <button class="menu-tab active">Bebidas</button>
+            <button class="menu-tab">Desayunos</button>
+            <button class="menu-tab">Comidas</button>
+            <button class="menu-tab">Postres</button>
+        </div>
+        <div class="menu-grid fade-in">
+            <div class="menu-item">
+                <div class="menu-item-img" style="background-image: url('https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=400');"></div>
+                <div class="menu-item-info">
+                    <h4>Café Americano</h4>
+                    <p>Café de grano arábica recién molido</p>
+                    <div class="menu-item-price">C$ 45</div>
+                </div>
+            </div>
+            <div class="menu-item">
+                <div class="menu-item-img" style="background-image: url('https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=400');"></div>
+                <div class="menu-item-info">
+                    <h4>Frappé Mocha</h4>
+                    <p>Chocolate, café y crema batida</p>
+                    <div class="menu-item-price">C$ 85</div>
+                </div>
+            </div>
+            <div class="menu-item">
+                <div class="menu-item-img" style="background-image: url('https://images.unsplash.com/photo-1570968992193-d6ea066f0c63?w=400');"></div>
+                <div class="menu-item-info">
+                    <h4>Capuccino</h4>
+                    <p>Espresso con leche vaporizada</p>
+                    <div class="menu-item-price">C$ 65</div>
+                </div>
+            </div>
+            <div class="menu-item">
+                <div class="menu-item-img" style="background-image: url('https://images.unsplash.com/photo-1484723091739-30a097e8f929?w=400');"></div>
+                <div class="menu-item-info">
+                    <h4>Tostadas Francesas</h4>
+                    <p>Con miel de maple y frutas frescas</p>
+                    <div class="menu-item-price">C$ 120</div>
+                </div>
+            </div>
+            <div class="menu-item">
+                <div class="menu-item-img" style="background-image: url('https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=400');"></div>
+                <div class="menu-item-info">
+                    <h4>Sándwich de Pollo</h4>
+                    <p>Pollo crispy con vegetales frescos</p>
+                    <div class="menu-item-price">C$ 150</div>
+                </div>
+            </div>
+            <div class="menu-item">
+                <div class="menu-item-img" style="background-image: url('https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=400');"></div>
+                <div class="menu-item-info">
+                    <h4>Helado de Café</h4>
+                    <p>Con salsa de chocolate y nueces</p>
+                    <div class="menu-item-price">C$ 70</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section class="reviews-section" id="opiniones">
+        <div class="section-header fade-in">
+            <h2>Lo que dicen nuestros clientes</h2>
+            <p>Opiniones reales de quienes ya han visitado Mokali Café Matagalpa.</p>
+        </div>
+        <div class="reviews-grid">
+            <div class="review-card fade-in">
+                <div class="review-stars">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                </div>
+                <p class="review-text">"Un lugar acogedor con un ambiente increíble. Los frappés son deliciosos y las porciones muy generosas. El personal es muy atento y amable. ¡Totalmente recomendado!"</p>
+                <div class="reviewer">
+                    <div class="reviewer-avatar">M</div>
+                    <div class="reviewer-info">
+                        <h5>María G.</h5>
+                        <span>Cliente frecuente</span>
+                    </div>
+                </div>
+            </div>
+            <div class="review-card fade-in">
+                <div class="review-stars">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                </div>
+                <p class="review-text">"Excelente relación calidad-precio. El café es de primera calidad, se nota que es de la región de Matagalpa. El ambiente es perfecto para reunirse con amigos o trabajar."</p>
+                <div class="reviewer">
+                    <div class="reviewer-avatar">C</div>
+                    <div class="reviewer-info">
+                        <h5>Carlos R.</h5>
+                        <span>Viajero de Managua</span>
+                    </div>
+                </div>
+            </div>
+            <div class="review-card fade-in">
+                <div class="review-stars">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                </div>
+                <p class="review-text">"Los desayunos son espectaculares. El bacon con huevos y las quesadillas son mis favoritos. Siempre que vengo a Matagalpa, hago una parada obligatoria en Mokali."</p>
+                <div class="reviewer">
+                    <div class="reviewer-avatar">L</div>
+                    <div class="reviewer-info">
+                        <h5>Laura P.</h5>
+                        <span>Turista internacional</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Location Section -->
+    <section class="location-section" id="ubicacion">
+        <div class="section-header fade-in">
+            <h2>Encuéntranos en Matagalpa</h2>
+            <p>Estamos ubicados en el corazón de la ciudad, junto a la Catedral San Pedro.</p>
+        </div>
+        <div class="location-container fade-in">
+            <div class="location-info">
+                <h3>Visítanos</h3>
+                
+                <div class="location-detail">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <div>
+                        <h4>Dirección</h4>
+                        <p>W3HJ+JH6 Costado Noroeste Catedral San Pedro<br>Matagalpa, Nicaragua</p>
+                    </div>
+                </div>
+
+                <div class="location-detail">
+                    <i class="fas fa-clock"></i>
+                    <div>
+                        <h4>Horario</h4>
+                        <p>Lunes a Domingo: 7:00 AM — 9:00 PM</p>
+                    </div>
+                </div>
+
+                <div class="location-detail">
+                    <i class="fas fa-phone"></i>
+                    <div>
+                        <h4>Teléfono</h4>
+                        <p>+505 2XXX XXXX</p>
+                    </div>
+                </div>
+
+                <div class="location-detail">
+                    <i class="fas fa-envelope"></i>
+                    <div>
+                        <h4>Email</h4>
+                        <p>hola@mokalicafe.com</p>
+                    </div>
+                </div>
+
+                <a href="https://www.google.com/maps/place/Mokali+Caf%C3%A9+Matagalpa" target="_blank" class="btn-primary" style="display: inline-block; margin-top: 30px;">
+                    <i class="fas fa-location-arrow"></i> Abrir en Google Maps
+                </a>
+            </div>
+            <div class="map-container">
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3894.7!2d-85.9172!3d12.9258!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8f721c3b61d8ce45%3A0x6db7491448d19502!2sMokali+Caf%C3%A9+Matagalpa!5e0!3m2!1ses!2sni!4v1700000000000!5m2!1ses!2sni" 
+                    allowfullscreen="" 
+                    loading="lazy" 
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- App Section -->
+    <section class="app-section" id="app">
+        <div class="app-container">
+            <div class="app-content fade-in">
+                <h2>Descarga nuestra App</h2>
+                <p>Pide y paga desde donde tú quieras. Acumula puntos con cada compra y disfruta de promociones exclusivas solo para usuarios de la app.</p>
+                
+                <div class="app-features">
+                    <div class="app-feature">
+                        <i class="fas fa-mobile-alt"></i>
+                        <span>Pide desde tu celular y recoge sin esperas</span>
+                    </div>
+                    <div class="app-feature">
+                        <i class="fas fa-gift"></i>
+                        <span>Puntos Mokali: acumula y canjea recompensas</span>
+                    </div>
+                    <div class="app-feature">
+                        <i class="fas fa-percent"></i>
+                        <span>Promociones exclusivas solo en la app</span>
+                    </div>
+                </div>
+
+                <div class="app-buttons">
+                    <a href="#" class="app-btn">
+                        <i class="fab fa-apple"></i> App Store
+                    </a>
+                    <a href="#" class="app-btn">
+                        <i class="fab fa-google-play"></i> Google Play
+                    </a>
+                </div>
+            </div>
+            <div class="app-visual fade-in">
+                <div class="phone-mockup">
+                    <div class="phone-screen">
+                        <i class="fas fa-mug-hot"></i>
+                        <h4>Mokali App</h4>
+                        <p>Tu café favorito a un toque de distancia</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4><i class="fas fa-mug-hot"></i> Mokali Café</h4>
+                <p style="color: rgba(245,237,224,0.55); line-height: 1.9; margin-bottom: 30px; font-family: 'Montserrat', sans-serif; font-weight: 300; font-size: 1.05rem; letter-spacing: 0.5px;">
+                    El mejor café de Matagalpa desde 2015. Comprometidos con la calidad y el sabor auténtico nicaragüense.
+                </p>
+                <div class="footer-social">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    <a href="#"><i class="fab fa-tiktok"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Menú</h4>
+                <ul>
+                    <li><a href="#">Bebidas Calientes</a></li>
+                    <li><a href="#">Frappés</a></li>
+                    <li><a href="#">Desayunos</a></li>
+                    <li><a href="#">Comidas</a></li>
+                    <li><a href="#">Postres</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Nosotros</h4>
+                <ul>
+                    <li><a href="#">Sobre Mokali</a></li>
+                    <li><a href="#">Nuestra Historia</a></li>
+                    <li><a href="#">Trabaja con Nosotros</a></li>
+                    <li><a href="#">Responsabilidad Social</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Legal</h4>
+                <ul>
+                    <li><a href="#">Política de Privacidad</a></li>
+                    <li><a href="#">Términos y Condiciones</a></li>
+                    <li><a href="#">Política de Cookies</a></li>
+                    <li><a href="#">Aviso Legal</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p> 2026 Mokali Café Matagalpa. Todos los derechos reservados. | Hecho con amor en Nicaragua</p>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        function toggleMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('active');
+        }
+
+        // Scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -60px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.style.boxShadow = '0 4px 50px rgba(10,22,40,0.5)';
+            } else {
+                navbar.style.boxShadow = '0 4px 40px rgba(10,22,40,0.4)';
+            }
+        });
+
+        // Menu tabs interaction
+        document.querySelectorAll('.menu-tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                document.querySelectorAll('.menu-tab').forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+    </script>
+
+</body>
+</html>
